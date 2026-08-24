@@ -55,6 +55,40 @@ not an unfinished build).
   viewport-relative `calc()` formula so it consistently spans ~90–95% of
   the viewport width across 320–430px.
 - **Woolworths Internal Products** hero image swapped for a clearer 2x export.
+- **Home/About hero swap** (this session): Home now owns the "Hi, I'm
+  AN NY," heading + laptop illustration (moved from About); About's hero
+  is text-only ("A product designer with an unconventional path into
+  design.", wider `max-w-4xl` column, no illustration) plus a new row of
+  5 hand-drawn process icons (research/ideation/documentation/
+  problem-solving/implementation) — see Conventions for the responsive
+  technique behind that row.
+- **New `/work` page** (`app/work/page.tsx`) lists all `selectedWork` +
+  `otherExplorations`. Home's "Selected Work" now shows one featured card
+  (whichever project is first in `selectedWork`) + a 3-column grid of the
+  rest + a "View all work" pill to `/work`; "Other Explorations" was
+  removed from Home entirely and now lives only on `/work`.
+- **Nav "Work" item** is a `Link` (→ `/work`) + separate chevron button
+  (toggles the dropdown) inside `WorkDropdown`, used by both the header's
+  desktop nav and the footer. The mobile hamburger's Work row stays
+  tap-to-expand only (small adjacent touch targets are error-prone on
+  mobile) but its revealed list now opens with a bold "View all work →"
+  link instead.
+- **Selected Work reorder**: `selectedWork` in `lib/projects.ts` is now
+  Bunch → Woolworths Internal Products → RealSwipe → Echo Archive (Bunch
+  and Woolworths swapped; RealSwipe/Echo Archive unchanged). The Home
+  page's featured-card logic and every case study's "Next Projects"
+  module are fully array-position-driven, so this required only a data
+  change — see Conventions.
+- **Case study copy refreshed** for Woolworths Internal Products and
+  Bunch to match updated Figma reference screenshots — hero copy, several
+  body sections rewritten/added/removed, one section renamed
+  ("Outcomes" → "What I delivered" on Woolworths). See Conventions for
+  the verification method that caught the changes a first low-res pass
+  missed.
+- Assorted image swaps this session: Home's hero illustration and the
+  "Outside of product design" illustration (both `public/images/
+  illustrations/`, see Conventions re: naming), plus Woolworths' and
+  Bunch's home-card/case-study-hero images.
 
 ## ⏭️ Next steps / optional polish
 
@@ -70,6 +104,11 @@ Nothing is blocking. If picking up loose ends:
   LinkedIn URL, "/about and /contact not built yet" — all superseded by
   this file and the actual code). Low priority since this file is what
   Claude reads, but worth a pass if a human contributor might read it.
+- The Bunch case-study reference screenshot shows a "CONCEPT EXPLORATION"
+  pill badge next to the "Part 02" eyebrow that was **not** implemented —
+  adding it means giving `PhaseSectionHeader` a new optional prop (a
+  second badge alongside the eyebrow), which was out of scope for what
+  was scoped as a text-only content pass. Revisit if the user wants it.
 
 ## 🐛 Known issues / technical debt
 
@@ -90,14 +129,26 @@ Nothing is blocking. If picking up loose ends:
 - **`lib/projects.ts`** — `Project` type + `selectedWork`/`otherExplorations`
   arrays, the single source of truth for every case-study card. Also exports
   `allProjects` (`[...selectedWork, ...otherExplorations]`), used anywhere
-  that lists every project (the Work dropdown, mobile accordion).
+  that lists every project (the Work dropdown, mobile accordion). Reordering
+  `selectedWork` is a pure data change — Home's featured card and every case
+  study's "Next Projects" module both derive from this array's order, not
+  from any hardcoded name/slug. Optional `featuredImage`/
+  `featuredImageWidth`/`featuredImageHeight`/`featuredImageAspectClass`
+  fields let a project carry a wider banner crop for Home's single featured
+  card (always whichever project is first in the array) — set them on any
+  project that might ever end up first. `featuredImageAspectClass` must be
+  a **literal string** (e.g. `"aspect-[2304/1000]"`), never built at
+  runtime with a template literal, or Tailwind's JIT scanner won't see it.
 - **`lib/constants.ts`** — `LINKEDIN_URL` and `EMAIL`, imported by
   `SiteHeader`, `SiteFooter`, and `EmailLink` instead of repeating literals.
 - **`components/work/ProjectCard.tsx` + `ProjectGrid.tsx`** — shared
   card/grid for every project listing sitewide. Tags always render
   `variant="outline"`. `Project.comingSoon` (set on HobbyLink) renders a
   pill over the card image — use this flag rather than baking a status
-  badge into a future image asset.
+  badge into a future image asset. `ProjectCard` also takes optional
+  `imageAspectClass` (default `aspect-[4/3]`) and `wideDescription` (drops
+  the description's `max-w-md` cap) — both currently used only by Home's
+  single featured card, the one context wider than a normal grid card.
 - **`components/work/CaseStudyHero.tsx`** — `subtitle`/`intro`/`disclaimer`/
   `navItems` are all optional and simply don't render when omitted. Check a
   new case study's actual Figma hero shape before assuming it matches
@@ -124,7 +175,11 @@ Nothing is blocking. If picking up loose ends:
   `ConditionalContactBanner`, `WorkDropdown`.
   - `WorkDropdown` is **click-triggered, not hover** (a deliberate reversal —
     don't reintroduce hover-to-open). `direction="down"|"up"` for header vs.
-    footer; closes on outside-click or `Escape`.
+    footer; closes on outside-click or `Escape`. Its "Work" label is a
+    `Link` to `/work` with the chevron as a separate sibling `button` that
+    toggles the dropdown — two independent tap targets, not one nested
+    control. The dropdown panel's first item is a bold "View all work →"
+    link to `/work`, above the individual project links.
   - `SiteHeader`'s mobile nav panel is `position: absolute` (floats over
     page content instead of pushing it down when the Work accordion
     expands) and closes on outside click via a `headerRef` + `mousedown`
@@ -169,6 +224,16 @@ Nothing is blocking. If picking up loose ends:
 - `README.md`'s "Assumptions made" section is stale — trust this file
   instead (real heading font is Urbanist not Plus Jakarta Sans; logo is a
   real SVG asset, not styled text; LinkedIn URL is real, not a placeholder).
+- **Gap-driven responsive shrink** (`components/about/AboutHero.tsx`'s
+  process-icon row): when N fixed items must always stay in a single row
+  and scale with viewport width, don't size the items by `vw` and let
+  `justify-between` dump leftover space into the gaps — that makes gaps
+  balloon while the items themselves stay small (this is what happened on
+  the first pass, before user feedback). Instead give the **gap** its own
+  independent `clamp()` curve and compute each item's width as the exact
+  remainder, e.g. `w-[calc((100%-4*gap)/5)]` — items automatically get
+  bigger as the gap shrinks, and the row is guaranteed to fill exactly
+  100% (no overflow/wrap risk) at every breakpoint.
 
 ### Motion
 
@@ -200,7 +265,8 @@ Nothing is blocking. If picking up loose ends:
 ### Content/assets
 
 - `public/images/home/` — project card images; `public/images/illustrations/`
-  — `CreativitySection`/`AboutHero` hover-swap art.
+  — hover-swap illustration art (see the naming note below for which pair
+  belongs to which section — `AboutHero` no longer has one).
 - `Project.imageWidth`/`imageHeight` must match the actual asset — passed
   directly to `next/image`.
 - **A visible border on a screenshot/mockup asset may be baked into the
@@ -211,6 +277,34 @@ Nothing is blocking. If picking up loose ends:
   the dev server showing the old version even after a hard refresh.** Clear
   `.next/dev/cache/images` (safe, regenerable) before assuming the copy
   failed.
+- Two illustration pairs live in `public/images/illustrations/`:
+  `creativity-default/hover.png` (the laptop-and-frog line art — despite
+  the name, this is now Home's **hero** illustration, moved there from
+  About) and `outside-default/hover.png` (the sun/cloud/paintbrush line
+  art, used by `CreativitySection`'s "Outside of product design"). Don't
+  assume the `creativity-` filename means it's still used where the name
+  implies.
+
+### Verifying copy against a reference screenshot
+
+- For "match this reference screenshot exactly" copy passes, a single
+  downscaled overview image is **not sufficient** to catch every change —
+  a first pass on the Bunch case study using ~8 downscaled overview strips
+  missed roughly ten real wording/structure changes that only surfaced
+  once the same image was re-cropped and read in ~1500px-tall slices at
+  full resolution. For any "text-only, don't skim" copy-matching task,
+  crop the reference into full-resolution vertical slices (PIL's
+  `Image.crop`, saved and read one at a time) rather than relying on a
+  scaled-down overview, even for sections that "look the same" at a glance.
+- These passes commonly include whole new/removed paragraphs, dropped
+  bullet lists, merged/split paragraphs and renamed headings — not just
+  word-level tweaks within an existing sentence. Check structure, not only
+  wording, section by section.
+- If the reference implies a genuinely new UI element (e.g. a pill badge
+  next to an eyebrow that the component doesn't currently support) rather
+  than a wording change, that's a **structural** change, not text — flag
+  it instead of silently adding it, since "text-only" instructions
+  explicitly rule out component changes.
 
 ## Commands
 

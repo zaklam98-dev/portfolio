@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Urbanist, Inter } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ConditionalContactBanner from "@/components/layout/ConditionalContactBanner";
@@ -41,6 +42,7 @@ export default function RootLayout({
         <ConditionalContactBanner />
         <SiteFooter />
       </body>
+      <GoogleAnalytics gaId="G-PL19KB3C26" />
     </html>
   );
 }
