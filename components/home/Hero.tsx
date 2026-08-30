@@ -56,7 +56,7 @@ export default function Hero() {
             style={{ animationDelay: "560ms" }}
           >
             I design digital experiences that make complex systems feel
-            intuitive and meaningful moments feel memorable.
+            intuitive and interactions feel memorable.
           </p>
 
           <p
