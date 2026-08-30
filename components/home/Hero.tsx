@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section className="container-content pb-[34px] pt-16 md:pb-[66px] md:pt-20">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-14 md:flex-row md:items-center md:justify-between md:gap-10">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-14 md:flex-row md:items-center md:justify-between md:gap-10 lg:max-w-none">
         <div className="max-w-xl text-center md:text-left">
           <h1 className="font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl md:text-6xl">
             <span className="hero-anim-rise inline-block" style={{ animationDelay: "0ms" }}>

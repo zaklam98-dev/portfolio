@@ -45,6 +45,7 @@ export default function HomePage() {
               project={featuredProject}
               size="large"
               imageAspectClass={firstSelectedWork.featuredImageAspectClass}
+              imageObjectPositionClass={firstSelectedWork.featuredImageObjectPositionClass}
               wideDescription
             />
           </div>

@@ -9,6 +9,9 @@ type ProjectCardProps = {
   /** Overrides the image's default 4:3 aspect ratio — e.g. a wide banner
    * ratio for a single featured card. */
   imageAspectClass?: string;
+  /** Overrides the image's default centered object-position — e.g. to
+   * re-center a wide banner crop on its subject at a tighter mobile ratio. */
+  imageObjectPositionClass?: string;
   /** Lets the description span the card's full width instead of the
    * default `max-w-md` — for a single wide featured card, where that cap
    * otherwise leaves an oddly narrow text column under a full-width image. */
@@ -19,6 +22,7 @@ export default function ProjectCard({
   project,
   size = "large",
   imageAspectClass = "aspect-[4/3]",
+  imageObjectPositionClass = "object-center",
   wideDescription = false,
 }: ProjectCardProps) {
   const titleSize =
@@ -35,7 +39,7 @@ export default function ProjectCard({
           alt={project.title}
           width={project.imageWidth}
           height={project.imageHeight}
-          className={`${imageAspectClass} w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+          className={`${imageAspectClass} ${imageObjectPositionClass} w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
         />
         {project.comingSoon && (
           <span className="absolute bottom-4 left-4 inline-flex items-center rounded-full bg-bg px-4 py-2 text-sm font-medium text-ink shadow-md">

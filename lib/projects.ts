@@ -20,8 +20,16 @@ export type Project = {
   /** Tailwind aspect-ratio class matching featuredImage's dimensions.
    * Must be a literal string (not computed at runtime) so Tailwind's JIT
    * scanner can pick it up. Falls back to ProjectCard's own default
-   * ("aspect-[4/3]") when omitted. */
+   * ("aspect-[4/3]") when omitted. Can include a responsive override (e.g.
+   * a tighter mobile ratio + `md:` prefix restoring the wide desktop
+   * banner) when the source image is a wide landscape photo that reads as
+   * too zoomed-out once the layout stacks to one column on mobile. */
   featuredImageAspectClass?: string;
+  /** Tailwind object-position class for featuredImage, same literal-string
+   * requirement as featuredImageAspectClass. Pairs with a mobile-only
+   * aspect override above to re-center the crop on the subject once the
+   * ratio tightens. */
+  featuredImageObjectPositionClass?: string;
 };
 
 export const selectedWork: Project[] = [
@@ -38,7 +46,8 @@ export const selectedWork: Project[] = [
     featuredImage: "/images/home/bunch-featured.png",
     featuredImageWidth: 2304,
     featuredImageHeight: 1000,
-    featuredImageAspectClass: "aspect-[2304/1000]",
+    featuredImageAspectClass: "aspect-[4/3] md:aspect-[2304/1000]",
+    featuredImageObjectPositionClass: "object-[42%_50%] md:object-center",
   },
   {
     number: "002",

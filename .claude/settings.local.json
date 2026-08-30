@@ -65,7 +65,8 @@
       "Bash(md5 \"Diamond Roofing.png\" \"How the body remembers.png\" \"HobbyLink.png\")",
       "Bash(grep *)",
       "Bash(curl -s http://localhost:3000/contact)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(curl *)"
     ]
   }
 }
