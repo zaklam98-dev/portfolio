@@ -75,8 +75,7 @@ const nextProjects = selectedWork
       "/work/bunch",
       "/work/echo-archive",
     ].includes(project.href)
-  )
-  .map((project) => ({ ...project, number: undefined }));
+  );
 
 export default function DiamondRoofingPage() {
   return (

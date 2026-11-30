@@ -165,8 +165,7 @@ const recognitionPhotos = [
 ];
 
 const nextProjects = selectedWork
-  .filter((project) => project.href !== "/work/echo-archive")
-  .map((project) => ({ ...project, number: undefined }));
+  .filter((project) => project.href !== "/work/echo-archive");
 
 export default function EchoArchivePage() {
   return (

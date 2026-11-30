@@ -1,5 +1,4 @@
 export type Project = {
-  number?: string;
   title: string;
   description: string;
   tags: string[];
@@ -9,32 +8,13 @@ export type Project = {
   href: string;
   /** Renders a "Coming soon" pill over the card's image (e.g. HobbyLink). */
   comingSoon?: boolean;
-  /** Optional wider banner crop used specifically for the Home page's
-   * single featured card (whichever project is first in `selectedWork`).
-   * Falls back to `image`/`imageWidth`/`imageHeight` when omitted, so
-   * reordering `selectedWork` never requires a code change on the Home
-   * page — only a project that should ever be featured needs this set. */
-  featuredImage?: string;
-  featuredImageWidth?: number;
-  featuredImageHeight?: number;
-  /** Tailwind aspect-ratio class matching featuredImage's dimensions.
-   * Must be a literal string (not computed at runtime) so Tailwind's JIT
-   * scanner can pick it up. Falls back to ProjectCard's own default
-   * ("aspect-[4/3]") when omitted. Can include a responsive override (e.g.
-   * a tighter mobile ratio + `md:` prefix restoring the wide desktop
-   * banner) when the source image is a wide landscape photo that reads as
-   * too zoomed-out once the layout stacks to one column on mobile. */
-  featuredImageAspectClass?: string;
-  /** Tailwind object-position class for featuredImage, same literal-string
-   * requirement as featuredImageAspectClass. Pairs with a mobile-only
-   * aspect override above to re-center the crop on the subject once the
-   * ratio tightens. */
-  featuredImageObjectPositionClass?: string;
+  /** Renders a small accent callout under the title, above the description
+   * (e.g. an award) — shown on every card for this project, sitewide. */
+  badge?: string;
 };
 
 export const selectedWork: Project[] = [
   {
-    number: "001",
     title: "Woolworths • Bunch",
     description:
       "Evolving an online food community through feature design and user-centred improvements.",
@@ -43,40 +23,8 @@ export const selectedWork: Project[] = [
     imageWidth: 761,
     imageHeight: 599,
     href: "/work/bunch",
-    featuredImage: "/images/home/bunch-featured.png",
-    featuredImageWidth: 2304,
-    featuredImageHeight: 1000,
-    featuredImageAspectClass: "aspect-[4/3] md:aspect-[2304/1000]",
-    featuredImageObjectPositionClass: "object-[42%_50%] md:object-center",
   },
   {
-    number: "002",
-    title: "Woolworths Internal Products",
-    description:
-      "Transforming complex enterprise data into intuitive products that help teams make faster decisions.",
-    tags: ["Enterprise UX", "Information Architecture"],
-    image: "/images/home/woolworths-internal-products.png",
-    imageWidth: 761,
-    imageHeight: 599,
-    href: "/work/woolworths-internal-products",
-    featuredImage: "/images/home/woolworths-internal-products-featured.png",
-    featuredImageWidth: 2304,
-    featuredImageHeight: 880,
-    featuredImageAspectClass: "aspect-[2304/880]",
-  },
-  {
-    number: "003",
-    title: "RealSwipe",
-    description:
-      "Repositioning a dating-focused experience into a friendship-first social platform.",
-    tags: ["UX Strategy", "Mobile Design"],
-    image: "/images/home/realswipe.png",
-    imageWidth: 761,
-    imageHeight: 599,
-    href: "/work/realswipe",
-  },
-  {
-    number: "004",
     title: "Echo Archive",
     description:
       "Exploring how technology can support emotion, identity and memory during pregnancy.",
@@ -85,6 +33,27 @@ export const selectedWork: Project[] = [
     imageWidth: 761,
     imageHeight: 599,
     href: "/work/echo-archive",
+    badge: "★ OzCHI 2026 Student Design Contest Winner",
+  },
+  {
+    title: "Woolworths Internal Products",
+    description:
+      "Transforming complex enterprise data into intuitive products that help teams make faster decisions.",
+    tags: ["Enterprise UX", "Information Architecture"],
+    image: "/images/home/woolworths-internal-products.png",
+    imageWidth: 761,
+    imageHeight: 599,
+    href: "/work/woolworths-internal-products",
+  },
+  {
+    title: "RealSwipe",
+    description:
+      "Repositioning a dating-focused experience into a friendship-first social platform.",
+    tags: ["UX Strategy", "Mobile Design"],
+    image: "/images/home/realswipe.png",
+    imageWidth: 761,
+    imageHeight: 599,
+    href: "/work/realswipe",
   },
 ];
 

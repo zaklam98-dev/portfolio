@@ -143,8 +143,7 @@ const philosophyCards = [
 ];
 
 const nextProjects = selectedWork
-  .filter((project) => project.href !== "/work/woolworths-internal-products")
-  .map((project) => ({ ...project, number: undefined }));
+  .filter((project) => project.href !== "/work/woolworths-internal-products");
 
 export default function WoolworthsInternalProductsPage() {
   return (

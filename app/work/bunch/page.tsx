@@ -68,8 +68,7 @@ const impactRows = [
 ];
 
 const nextProjects = selectedWork
-  .filter((project) => project.href !== "/work/bunch")
-  .map((project) => ({ ...project, number: undefined }));
+  .filter((project) => project.href !== "/work/bunch");
 
 export default function BunchPage() {
   return (

@@ -70,8 +70,7 @@ const principleCards = [
 ];
 
 const nextProjects = selectedWork
-  .filter((project) => project.href !== "/work/realswipe")
-  .map((project) => ({ ...project, number: undefined }));
+  .filter((project) => project.href !== "/work/realswipe");
 
 export default function RealSwipePage() {
   return (

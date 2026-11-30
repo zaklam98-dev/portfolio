@@ -194,8 +194,7 @@ const nextProjects = selectedWork
       "/work/bunch",
       "/work/realswipe",
     ].includes(project.href)
-  )
-  .map((project) => ({ ...project, number: undefined }));
+  );
 
 export default function HowTheBodyRemembersPage() {
   return (
