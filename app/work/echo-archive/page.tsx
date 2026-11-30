@@ -81,48 +81,28 @@ const designedInteractions = [
 
 const walkthroughSteps = [
   {
-    number: 2,
-    title: "Preserve the context",
-    description:
-      "Every memory is captured together with the music, mood and pregnancy stage that gave it meaning.",
     src: "/images/work/echo-archive/step-2-preserve-context.png",
     width: 558,
     height: 466,
-    alt: "Recording a voice note, tagged with feeling \"relentless\" alongside a mood check-in",
-    reverse: false,
+    alt: "Step 2, Preserve the context: every memory is captured together with the music, mood and pregnancy stage that gave it meaning — shown as a recording voice note tagged with feeling \"relentless\" alongside a mood check-in",
   },
   {
-    number: 3,
-    title: "See the journey unfold",
-    description:
-      "Emotional moments accumulate into a living timeline that evolves throughout pregnancy.",
-    src: "/images/work/echo-archive/step-3-journey-unfold.png",
-    width: 558,
-    height: 536,
-    alt: "Your Timeline screen showing a T2 Wrapped insights card and a May 2026 calendar of logged moments",
-    reverse: true,
-  },
-  {
-    number: 4,
-    title: "Maintain connection",
-    description:
-      "The archive offers a way to maintain connections with loved ones across physical distance through familiar voices, songs and personal recordings.",
     src: "/images/work/echo-archive/step-4-maintain-connection.png",
     width: 558,
     height: 497,
-    alt: "Archive screen showing voice notes saved under Mom, including \"Good morning, little one\" and \"Nani's chai recipe\"",
-    reverse: true,
+    alt: "Step 4, Maintain connection: the archive offers a way to maintain connections with loved ones across physical distance through familiar voices, songs and personal recordings — shown as an Archive screen with voice notes saved under Mom, including \"Good morning, little one\" and \"Nani's chai recipe\"",
   },
   {
-    number: 5,
-    title: "Reflect on emotional changes",
-    description:
-      "Echo Archive surfaces patterns across pregnancy, helping mothers recognise how they have changed over time.",
+    src: "/images/work/echo-archive/step-3-journey-unfold.png",
+    width: 558,
+    height: 536,
+    alt: "Step 3, See the journey unfold: emotional moments accumulate into a living timeline that evolves throughout pregnancy — shown as a Your Timeline screen with a T2 Wrapped insights card and a May 2026 calendar of logged moments",
+  },
+  {
     src: "/images/work/echo-archive/step-5-reflect-growth.png",
     width: 558,
     height: 505,
-    alt: "Echo T2 Insights card reading \"Restless → Grounding, the shift Echo noticed\"",
-    reverse: true,
+    alt: "Step 5, Reflect on emotional changes: Echo Archive surfaces patterns across pregnancy, helping mothers recognise how they have changed over time — shown as an Echo T2 Insights card reading \"Restless → Grounding, the shift Echo noticed\"",
   },
 ];
 
@@ -474,28 +454,15 @@ export default function EchoArchivePage() {
             className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2"
           >
             {pair.map((step, stepIndex) => (
-              <Reveal key={step.src} variant="card" index={pairIndex * 2 + stepIndex}>
-                <div
-                  className={`flex h-full flex-col gap-6 rounded-xl2 border border-border p-8 sm:flex-row sm:items-center ${
-                    step.reverse ? "sm:flex-row-reverse" : ""
-                  }`}
-                >
-                  <div className="overflow-hidden rounded-lg sm:w-2/5 sm:shrink-0">
-                    <Image
-                      src={step.src}
-                      width={step.width}
-                      height={step.height}
-                      alt={step.alt}
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  <div>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EDE4FB] font-heading text-base font-bold text-[#6D46C9]">
-                      {step.number}
-                    </span>
-                    <h3 className="mt-4 text-xl font-bold text-ink">{step.title}</h3>
-                    <p className="mt-2 text-body">{step.description}</p>
-                  </div>
+              <Reveal key={step.src} variant="image" index={pairIndex * 2 + stepIndex}>
+                <div className="overflow-hidden rounded-2xl">
+                  <Image
+                    src={step.src}
+                    width={step.width}
+                    height={step.height}
+                    alt={step.alt}
+                    className="h-auto w-full"
+                  />
                 </div>
               </Reveal>
             ))}

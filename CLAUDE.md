@@ -14,14 +14,19 @@ not an unfinished build).
 ## Status at a glance
 
 - ✅ **Completed** — see below. No known outstanding work.
-- 🚧 **In progress** — nothing.
-- ⏭️ **Next steps** — none queued. Ask the user what they want to work on
-  next rather than assuming a backlog.
-- **Production/deployment**: no deployment config (e.g. `vercel.json`) is
-  tracked in this repo. Git remote is `github.com/zaklam98-dev/portfolio`.
-  If this site is deployed (Vercel or otherwise), that's configured outside
-  this repo — check the hosting platform directly for live URL/status; it
-  isn't recorded here.
+- 🚧 **In progress** — nothing. Working tree is clean (all recent work is
+  committed).
+- ⏭️ **Next steps** — none blocking. See the polish/backlog list below.
+- **Production/deployment** — see "Current production status" below.
+
+## Current production status
+
+- No deployment config (`vercel.json` or similar) is tracked in this repo.
+  Git remote is `github.com/zaklam98-dev/portfolio`.
+- Google Analytics is wired in (`@next/third-parties`, see `app/layout.tsx`),
+  which implies the site is deployed somewhere — but the actual hosting
+  platform and live URL aren't recorded in this repo. Check Vercel (or
+  wherever it's hosted) directly for the current live URL/status.
 
 ## ✅ Completed
 
@@ -33,123 +38,98 @@ not an unfinished build).
   not hardcoded), click-triggered, opens downward in the header / upward in
   the footer. Mobile gets its own tap-to-expand accordion inside the
   hamburger menu.
-- **Logo replaced sitewide** (`components/ui/Logo.tsx`) — new mark, tightened
-  viewBox so it renders visually larger without touching any container size.
-  Favicon (`app/icon.svg`) uses the same new mark.
-- **Home/About hero entrance choreography** (the `.hero-anim-*` CSS system) —
-  tuned over many rounds of feedback in an earlier session; stable, not
-  something to casually re-tune.
+- **Home page** (`app/page.tsx`): Hero, then a "Selected Work" section
+  showing all 4 `selectedWork` cards in a staggered 2-column layout on
+  desktop and a clean single-column list on mobile (see Architecture for
+  how — this replaced an earlier "1 big featured card + 3-grid" layout).
+  Then `ApproachSection` and `CreativitySection`.
+- **Logo** (`components/ui/Logo.tsx`) — tightened `viewBox` so it renders
+  visually larger without touching any container size. Favicon
+  (`app/icon.svg`) uses the same mark.
+- **Home/About hero entrance choreography** (the `.hero-anim-*` CSS system)
+  — hand-tuned over many rounds of feedback; stable, not something to
+  casually re-tune.
 - **Contact/`ContactBanner` email**: click-to-copy (not `mailto:`), hover
-  color-swap, "Copied!" tooltip + button pulse feedback, and optically
-  centered (the decorative squiggle no longer contributes to the centering
-  box — see Conventions below).
+  color-swap, "Copied!" tooltip + button pulse feedback, optically centered.
 - **`CaseStudyNav`** (the floating pill nav on case studies): scroll-spy
   active state, auto-scrolls its own pill row into view, suppresses
-  scroll-spy flicker during a click-triggered smooth scroll, and fades out
-  as the footer approaches so it can never overlap it.
-- **Mobile hamburger menu**: is a floating overlay (expanding the Work
-  accordion no longer shifts page content), and closes on outside click.
-- **Mobile responsiveness**: fixed a real horizontal-overflow bug on the
-  About page (root-caused to fixed-pixel-width elements, not just patched
-  with `overflow-x: hidden`); the About "photo stack" now uses a
-  viewport-relative `calc()` formula so it consistently spans ~90–95% of
-  the viewport width across 320–430px.
-- **Woolworths Internal Products** hero image swapped for a clearer 2x export.
-- **Home/About hero swap** (this session): Home now owns the "Hi, I'm
-  AN NY," heading + laptop illustration (moved from About); About's hero
-  is text-only ("A product designer with an unconventional path into
-  design.", wider `max-w-4xl` column, no illustration) plus a new row of
-  5 hand-drawn process icons (research/ideation/documentation/
-  problem-solving/implementation) — see Conventions for the responsive
-  technique behind that row.
-- **New `/work` page** (`app/work/page.tsx`) lists all `selectedWork` +
-  `otherExplorations`. Home's "Selected Work" now shows one featured card
-  (whichever project is first in `selectedWork`) + a 3-column grid of the
-  rest + a "View all work" pill to `/work`; "Other Explorations" was
-  removed from Home entirely and now lives only on `/work`.
-- **Nav "Work" item** is a `Link` (→ `/work`) + separate chevron button
-  (toggles the dropdown) inside `WorkDropdown`, used by both the header's
-  desktop nav and the footer. The mobile hamburger's Work row stays
-  tap-to-expand only (small adjacent touch targets are error-prone on
-  mobile) but its revealed list now opens with a bold "View all work →"
-  link instead.
-- **Selected Work reorder**: `selectedWork` in `lib/projects.ts` is now
-  Bunch → Woolworths Internal Products → RealSwipe → Echo Archive (Bunch
-  and Woolworths swapped; RealSwipe/Echo Archive unchanged). The Home
-  page's featured-card logic and every case study's "Next Projects"
-  module are fully array-position-driven, so this required only a data
-  change — see Conventions.
-- **Case study copy refreshed** for Woolworths Internal Products and
-  Bunch to match updated Figma reference screenshots — hero copy, several
-  body sections rewritten/added/removed, one section renamed
-  ("Outcomes" → "What I delivered" on Woolworths). See Conventions for
-  the verification method that caught the changes a first low-res pass
-  missed.
-- Assorted image swaps this session: Home's hero illustration and the
-  "Outside of product design" illustration (both `public/images/
-  illustrations/`, see Conventions re: naming), plus Woolworths' and
-  Bunch's home-card/case-study-hero images.
-- **Home hero copy tweak**: the subhead now reads "...intuitive and
-  interactions feel memorable." (was "...meaningful moments feel
-  memorable.").
-- **Home hero line-wrap fix** (`components/home/Hero.tsx`): at large
-  desktop widths the hero's text+illustration row was artificially capped
-  at `max-w-5xl` (1024px) even though the page section (`container-content`,
-  `max-w-content` = 1200px) had room for it to be 1120px — that extra
-  squeeze pushed the subhead to 3 lines and the credentials line to 2.
-  Added `lg:max-w-none` to the row so it can use the section's full
-  available width from `lg` up; below `lg` the row was already narrower
-  than the old cap (viewport-limited, not cap-limited), so this is a
-  no-op at tablet/mobile widths — verified at 390/768/1024/1512/1920px.
-  No illustration resize was needed; the text column's existing
-  `max-w-xl` was already wide enough once it could actually reach it.
-- **Home featured card (Bunch) mobile image crop fix** — the featured
-  card's wide desktop banner photo (2304×1000, laptop+phone on a kitchen
-  counter) read as too zoomed-out once the layout stacked to one column
-  on mobile, next to the other cards' tighter ~4:3 app-screenshot crops.
-  `lib/projects.ts`'s Bunch entry now sets `featuredImageAspectClass` and
-  a new `featuredImageObjectPositionClass` to responsive values
-  (`aspect-[4/3] md:aspect-[2304/1000]` /
-  `object-[42%_50%] md:object-center`) — mobile gets a tighter crop
-  re-centered on the laptop (full laptop, top of screen to base, always
-  in frame; phone + counter background crop out first), desktop is
-  unchanged. See Conventions → Content/assets for the general technique.
-- **Fixed a Tailwind content-glob gap**: `tailwind.config.ts`'s `content`
-  array only listed `app/**` and `components/**`, so `lib/projects.ts`'s
-  `featuredImageAspectClass` literal strings (e.g. `aspect-[2304/1000]`)
-  were **never actually being scanned/generated** in a from-scratch
-  build — confirmed by inspecting the compiled dev CSS, which only had
-  `aspect-[4/3]` (ProjectCard's hardcoded default). It appeared to work
-  in a running dev session only because of stale/cached CSS from an
-  earlier build. Added `./lib/**/*.{ts,tsx}` to `content` to fix this
-  for real, for every current and future `featuredImageAspectClass`/
-  `featuredImageObjectPositionClass` value.
+  scroll-spy flicker during a click-triggered smooth scroll, fades out as
+  the footer approaches so it can never overlap it.
+- **Mobile hamburger menu**: floating overlay (doesn't shift page content
+  when the Work accordion expands), closes on outside click.
+- **Mobile responsiveness**: no known horizontal-overflow bugs; the About
+  "photo stack" uses a viewport-relative `calc()` formula to stay
+  ~90–95% of viewport width across 320–430px.
+- **`/work` page** (`app/work/page.tsx`): lists all `selectedWork` (2-col
+  `ProjectGrid`) + `otherExplorations` (3-col `ProjectGrid`, "Other
+  Explorations" heading). Home no longer shows "Other Explorations" — it
+  only lives here.
+- **Nav "Work" item**: a `Link` (→ `/work`) + separate chevron button
+  (toggles the dropdown) inside `WorkDropdown`. Mobile hamburger's Work row
+  stays tap-to-expand only; its revealed list opens with a bold
+  "View all work →" link.
+- **Echo Archive case study** (`app/work/echo-archive/page.tsx`): fully
+  rewritten this session to match an updated Figma reference — new
+  "Companion Stone" framing (renamed from "Worry Stone"), an OzCHI 2026
+  Student Design Competition award callout in the hero, six numbered
+  phase sections (01–06, via `PhaseSectionHeader`), a 4-stage
+  Discover/Define/Develop/Deliver process grid, an image+caption
+  "Experience Walkthrough" step sequence, and a "Recognition" section
+  (3-photo row + award copy). See Architecture below for the two small
+  component extensions this needed (`CaseStudyHero`'s `badge` prop,
+  `PhaseSectionHeader`'s `titleClassName` override).
 
-## ⏭️ Next steps / optional polish
+## 🚧 In progress
+
+Nothing. Everything from this session is committed (`git status` clean).
+
+## ⏭️ Next steps / polish backlog / deferred features
 
 Nothing is blocking. If picking up loose ends:
 
 - Mobile hamburger menu closes on outside click but not on `Escape`
   (`WorkDropdown` supports both) — minor inconsistency, low priority.
-- **How the Body Remembers** and **Echo Archive** each have a small amount
-  of copy reconstructed from a source screenshot where the sticky nav-pill
-  overlay obscured the original text. Flagged as "reasonably confident" at
-  the time but never independently re-verified against the source Figma.
+- **How the Body Remembers** has a small amount of copy reconstructed from
+  a source screenshot where the sticky nav-pill overlay obscured the
+  original text. Flagged as "reasonably confident" at the time but never
+  independently re-verified against the source Figma. (Echo Archive had
+  the same caveat previously — resolved this session by a full rewrite
+  read directly off a fresh, unobscured reference export.)
+- **Deferred by design, not forgotten**: the Bunch case-study reference
+  screenshot shows a "CONCEPT EXPLORATION" pill badge next to the "Part 02"
+  eyebrow that was never implemented — adding it means giving
+  `PhaseSectionHeader` a second optional badge prop alongside the eyebrow,
+  which was out of scope for a text-only content pass. Revisit if the user
+  wants it (note: `PhaseSectionHeader` already grew one new optional prop
+  this session — `titleClassName` — for an unrelated reason; adding a
+  second optional prop for this is the same low-risk pattern).
+- **Content inconsistency to flag, not silently fix**: Echo Archive's
+  "Four Insights Shaped Our Direction" section (research section, `02 -
+  Research & Discovery`) says "five themes consistently emerged" directly
+  above a 4-card grid. This is verbatim from the source Figma (likely a
+  copy leftover from an earlier 5-card version) — preserved exactly per
+  that task's "match the reference exactly" instruction rather than
+  corrected. Worth a content pass if the user wants it tidied up.
 - `README.md` is stale (Plus Jakarta Sans, logo-as-styled-text, placeholder
-  LinkedIn URL, "/about and /contact not built yet" — all superseded by
-  this file and the actual code). Low priority since this file is what
-  Claude reads, but worth a pass if a human contributor might read it.
-- The Bunch case-study reference screenshot shows a "CONCEPT EXPLORATION"
-  pill badge next to the "Part 02" eyebrow that was **not** implemented —
-  adding it means giving `PhaseSectionHeader` a new optional prop (a
-  second badge alongside the eyebrow), which was out of scope for what
-  was scoped as a text-only content pass. Revisit if the user wants it.
+  LinkedIn URL, "/about and /contact not built yet"). Low priority since
+  this file is what Claude reads, but worth a pass if a human contributor
+  might read it.
+- `PROGRESS.md` (repo root) is a stale leftover from early development,
+  fully superseded by this file. Consider deleting it — flagged, not
+  removed, since that's a judgment call for the user.
 
 ## 🐛 Known issues / technical debt
 
 - No test suite configured in this repo.
-- No CI/deployment config tracked here (see Status above).
-- The two copy-reconstruction spots and the stale README above.
+- No CI/deployment config tracked here (see "Current production status").
+- `npm run lint` / `npx next lint` currently fails in this dev environment
+  with `Invalid project directory provided, no such directory: .../lint`
+  — looks like a local CLI/environment quirk (something is passing `lint`
+  as a path argument), not something introduced by recent code changes.
+  `npx tsc --noEmit` is clean and is the fallback correctness check until
+  this is root-caused.
+- The How the Body Remembers copy-reconstruction spot and the stale
+  README/PROGRESS.md files above.
 
 ## 📝 Conventions & decisions
 
@@ -162,38 +142,76 @@ Nothing is blocking. If picking up loose ends:
   already *is* the banner's content, promoted to primary content. Extend its
   pathname check if another page ever needs the same opt-out.
 - **`lib/projects.ts`** — `Project` type + `selectedWork`/`otherExplorations`
-  arrays, the single source of truth for every case-study card. Also exports
-  `allProjects` (`[...selectedWork, ...otherExplorations]`), used anywhere
-  that lists every project (the Work dropdown, mobile accordion). Reordering
-  `selectedWork` is a pure data change — Home's featured card and every case
-  study's "Next Projects" module both derive from this array's order, not
-  from any hardcoded name/slug. Optional `featuredImage`/
-  `featuredImageWidth`/`featuredImageHeight`/`featuredImageAspectClass`/
-  `featuredImageObjectPositionClass` fields let a project carry a wider
-  banner crop for Home's single featured card (always whichever project is
-  first in the array) — set them on any project that might ever end up
-  first. Both class fields must be **literal strings** (e.g.
-  `"aspect-[2304/1000]"`, or a responsive pair like
-  `"aspect-[4/3] md:aspect-[2304/1000]"`), never built at runtime with a
-  template literal, or Tailwind's JIT scanner won't see them — this
-  requires `lib/**` to be in `tailwind.config.ts`'s `content` array (it
-  wasn't, for a while; see Completed above).
+  arrays, the single source of truth for every project card sitewide. Also
+  exports `allProjects` (`[...selectedWork, ...otherExplorations]`), used
+  anywhere that lists every project (the Work dropdown, mobile accordion).
+  - `selectedWork` order is `Bunch → Echo Archive → Woolworths Internal
+    Products → RealSwipe`. Order is still a pure data change — every case
+    study's "Next Projects" module derives from this array's order/filter,
+    not a hardcoded name/slug. Home's new staggered grid additionally
+    splits this array by index parity (even → column 1, odd → column 2),
+    so reordering also reshuffles which two projects pair up as Home's
+    left/right columns — check the Home layout after any reorder.
+  - `Project` has **no `number` field** (removed this session — it was
+    only ever rendered by Home's old single-featured-card treatment, and
+    every case study's "Next Projects" mapping already stripped it before
+    this). It also has **no `featuredImage`/`featuredImageWidth`/
+    `featuredImageHeight`/`featuredImageAspectClass`/
+    `featuredImageObjectPositionClass` fields** (removed for the same
+    reason — that whole mechanism existed only to give Home's old single
+    big featured card a wider banner crop, and that card no longer exists).
+    If a future redesign brings back a single hero-style featured card,
+    this is the mechanism to reintroduce, not a new one.
+  - `Project.badge?: string` — new, generic, renders as a small bold teal
+    line under the title on every `ProjectCard` wherever that project is
+    listed (Home, `/work`, every case study's "Next Projects"). Currently
+    only set on Echo Archive (`"★ OzCHI 2026 Student Design Contest
+    Winner"`). Same pattern as `Project.comingSoon` — sitewide by design,
+    not page-scoped.
 - **`lib/constants.ts`** — `LINKEDIN_URL` and `EMAIL`, imported by
   `SiteHeader`, `SiteFooter`, and `EmailLink` instead of repeating literals.
-- **`components/work/ProjectCard.tsx` + `ProjectGrid.tsx`** — shared
-  card/grid for every project listing sitewide. Tags always render
-  `variant="outline"`. `Project.comingSoon` (set on HobbyLink) renders a
-  pill over the card image — use this flag rather than baking a status
-  badge into a future image asset. `ProjectCard` also takes optional
-  `imageAspectClass` (default `aspect-[4/3]`), `imageObjectPositionClass`
-  (default `object-center`), and `wideDescription` (drops the
-  description's `max-w-md` cap) — all three currently used only by Home's
-  single featured card, the one context wider than a normal grid card.
+- **`components/work/ProjectCard.tsx`** — shared card for every project
+  listing sitewide. Fixed `aspect-[4/3] object-center` image crop and a
+  `max-w-md`-capped description, always — the old `imageAspectClass`/
+  `imageObjectPositionClass`/`wideDescription` override props were removed
+  this session along with the featured-card mechanism they existed for.
+  Tags always render `variant="outline"`. `Project.comingSoon` (HobbyLink)
+  renders a pill over the image; `Project.badge` renders a line under the
+  title (see `lib/projects.ts` above).
+- **`components/work/ProjectGrid.tsx`** — shared grid for `/work` and
+  every case study's "Next Projects" (one shared bordered sheet with
+  internal divider lines between cells). **Home no longer uses this** —
+  its new staggered 2-column layout needs each card independently
+  bordered/rounded with a real gap between them, which `ProjectGrid`'s
+  connected-sheet style can't produce, so Home hand-rolls its own grid
+  (see below).
+- **`app/page.tsx`**'s "Selected Work" grid: desktop renders a staggered
+  2-column "masonry" where column 2 sits `md:mt-14` below column 1 (that
+  offset was measured directly off the Figma reference, not eyeballed).
+  True masonry needs two independent column flows — a single CSS Grid
+  can't offset one column's rows below the other's since both columns
+  share the same row boundaries — so desktop is two separate `flex-col`
+  stacks (`selectedWork` split by index parity), each card independently
+  wrapped in `rounded-xl2 border border-border bg-bg`. Mobile renders a
+  **separate**, simpler `grid-cols-1` list (toggled via `hidden`/
+  `md:hidden`) in `selectedWork`'s own order, so the mobile reading order
+  is the natural sequence rather than grouped by column. Net effect: each
+  of the 4 cards exists twice in the DOM, one per breakpoint — a deliberate
+  tradeoff rather than pulling in a masonry library for 4 small cards.
 - **`components/work/CaseStudyHero.tsx`** — `subtitle`/`intro`/`disclaimer`/
-  `navItems` are all optional and simply don't render when omitted. Check a
-  new case study's actual Figma hero shape before assuming it matches
-  Woolworths' (image → title/meta) layout; How the Body Remembers is hand-
-  rolled instead because its hero order differs.
+  `navItems`/`badge` are all optional and simply don't render when omitted.
+  `badge` (new this session) renders as a pill above the meta table — used
+  by Echo Archive for its OzCHI 2026 award callout. Check a new case
+  study's actual Figma hero shape before assuming it matches Woolworths'
+  (image → title/meta) layout; How the Body Remembers is hand-rolled
+  instead because its hero order differs.
+- **`components/work/PhaseSectionHeader.tsx`** — numbered-phase section
+  header (`eyebrow` + `title` + optional `subtitle`). New this session:
+  optional `titleClassName` to override the default `text-4xl md:text-5xl`
+  title size per usage, defaulting to the original size so other case
+  studies (Bunch, Woolworths, RealSwipe, How the Body Remembers) are
+  unaffected — Echo Archive is the only current user of the override
+  (`text-[1.8rem] md:text-[2.4rem]`, a deliberate 20% reduction).
 - **`components/work/CaseStudyNav.tsx`** — the fixed dark pill nav:
   - Scroll-spy via `IntersectionObserver` (`rootMargin: "-20% 0px -70% 0px"`),
     not scroll-position math.
@@ -232,10 +250,8 @@ Nothing is blocking. If picking up loose ends:
     later removed — don't re-add speculatively; a third genuine need is the
     signal to keep it permanently instead of cycling again.
   - `Logo.tsx`'s `viewBox` is deliberately cropped tight to the mark's real
-    ink bounds (not the source asset's native `0 0 1000 1000` — the mark
-    only filled ~70%×61% of that box). This is *why* the logo reads larger
-    everywhere without any container size changing. `fill`/`stroke` are both
-    `currentColor` so it themes correctly wherever it's used.
+    ink bounds. `fill`/`stroke` are both `currentColor` so it themes
+    correctly wherever it's used.
   - `EmailLink.tsx` (click-to-copy button, hover color-swap, "Copied!"
     tooltip + button pulse) has two load-bearing structural rules — both
     documented in the file itself, don't undo them:
@@ -246,8 +262,7 @@ Nothing is blocking. If picking up loose ends:
        is `position: absolute`, outside the wrapper's normal flow — so the
        wrapper's width (what gets centered, and what the tooltip's
        `left-1/2` centers against) is driven by the email text alone, not
-       email+squiggle combined. This is what keeps the email optically
-       centered instead of shifted by the squiggle's width.
+       email+squiggle combined.
 - Path alias `@/*` maps to the repo root (see `tsconfig.json`).
 
 ### Styling
@@ -261,27 +276,37 @@ Nothing is blocking. If picking up loose ends:
   `rounded-xl2` (20px) for bordered block containers, `rounded-2xl` for hero
   banners, `rounded-xl`/`rounded-lg` for card thumbnails — round a
   sharp-cornered Figma frame anyway to match.
+- `tailwind.config.ts`'s `content` array must include `./lib/**/*.{ts,tsx}`
+  alongside `app/**`/`components/**` — any Tailwind class literal living in
+  `lib/projects.ts` (or similar data files) silently won't generate without
+  it. This bit us once already; don't let a future data file reintroduce
+  the same gap.
 - `README.md`'s "Assumptions made" section is stale — trust this file
   instead (real heading font is Urbanist not Plus Jakarta Sans; logo is a
   real SVG asset, not styled text; LinkedIn URL is real, not a placeholder).
 - **Gap-driven responsive shrink** (`components/about/AboutHero.tsx`'s
   process-icon row): when N fixed items must always stay in a single row
-  and scale with viewport width, don't size the items by `vw` and let
-  `justify-between` dump leftover space into the gaps — that makes gaps
-  balloon while the items themselves stay small (this is what happened on
-  the first pass, before user feedback). Instead give the **gap** its own
-  independent `clamp()` curve and compute each item's width as the exact
-  remainder, e.g. `w-[calc((100%-4*gap)/5)]` — items automatically get
-  bigger as the gap shrinks, and the row is guaranteed to fill exactly
-  100% (no overflow/wrap risk) at every breakpoint.
+  and scale with viewport width, give the **gap** its own independent
+  `clamp()` curve and compute each item's width as the exact remainder
+  (`w-[calc((100%-4*gap)/5)]`) rather than sizing items by `vw` and letting
+  `justify-between` dump leftover space into the gaps.
+- **Section-to-section vertical rhythm**: on a page with multiple
+  `<section>`s back to back, giving every section `py-16 md:py-20` on both
+  top and bottom stacks a double-size gap at every section boundary (the
+  previous section's bottom padding plus the next section's top padding).
+  Keep the first section's `py-*` but drop the top half (`pb-16 md:pb-20`
+  only) on every section after it, so each boundary collapses to a single
+  gap that matches the spacing rhythm used *inside* a section (e.g. between
+  stacked `PhaseSectionHeader`s). Caught and fixed on Echo Archive this
+  session — check for the same double-gap pattern before adding new
+  multi-section pages.
 
 ### Motion
 
 - **`.hero-anim-*`** (`app/globals.css`) — one-time, CSS-only load-in
   choreography for above-the-fold hero content only (Home/About/Contact
   heroes). Not for scroll-triggered content — that's `Reveal`'s job.
-  - `.hero-anim-rise` / `-letter` / `-group-settle` (transform-only bounce
-    wrapping an already-visible group, e.g. "AN NY,") / `-draw` & `-draw-lg`
+  - `.hero-anim-rise` / `-letter` / `-group-settle` / `-draw` & `-draw-lg`
     (stroke-dasharray reveal — **the dasharray value must be measured per
     asset** via a bezier arc-length script, never guessed or reused across
     different squiggle assets) / `-mask` (the descender-safety buffer must
@@ -291,8 +316,8 @@ Nothing is blocking. If picking up loose ends:
     specific millisecond numbers without a reason.
 - **`.email-copied-pulse` / `.email-copied-tooltip`** (`app/globals.css`,
   right after `.hero-anim-*`) — `EmailLink`'s copy-confirmation animations,
-  reusing `.hero-anim-*`'s spring easing for a consistent feel. See the
-  sibling-not-child structural rule under Architecture above.
+  reusing `.hero-anim-*`'s spring easing. See the sibling-not-child rule
+  under Architecture above.
 - **`components/ui/Reveal.tsx`** — the standing scroll-into-view system,
   one shared `IntersectionObserver`, variants `heading`/`paragraph`/`image`/
   `card`/`button`/`default`. Wrap from the outside in — never replace a
@@ -305,63 +330,64 @@ Nothing is blocking. If picking up loose ends:
 ### Content/assets
 
 - `public/images/home/` — project card images; `public/images/illustrations/`
-  — hover-swap illustration art (see the naming note below for which pair
-  belongs to which section — `AboutHero` no longer has one).
+  — hover-swap illustration art. Two pairs live there:
+  `creativity-default/hover.png` (Home's hero illustration, despite the
+  "creativity-" name) and `outside-default/hover.png` (`CreativitySection`'s
+  "Outside of product design"). Don't assume a filename implies where an
+  asset is used.
 - `Project.imageWidth`/`imageHeight` must match the actual asset — passed
   directly to `next/image`.
 - **A visible border on a screenshot/mockup asset may be baked into the
   PNG's pixels, not CSS.** Check every asset in a batch-exported set, not
-  just the one that visibly shows it — all 7 home card images once shared
-  an identical baked-in border from the same export step.
+  just the one that visibly shows it.
 - **Overwriting a `/public` image file in place (same filename) can leave
   the dev server showing the old version even after a hard refresh.** Clear
   `.next/dev/cache/images` (safe, regenerable) before assuming the copy
   failed.
-- Two illustration pairs live in `public/images/illustrations/`:
-  `creativity-default/hover.png` (the laptop-and-frog line art — despite
-  the name, this is now Home's **hero** illustration, moved there from
-  About) and `outside-default/hover.png` (the sun/cloud/paintbrush line
-  art, used by `CreativitySection`'s "Outside of product design"). Don't
-  assume the `creativity-` filename means it's still used where the name
-  implies.
 - **Responsive `object-cover` crops for a single source image** (e.g. a
-  wide banner photo that needs a tighter mobile crop): prefer a
-  responsive Tailwind `aspect-[…] md:aspect-[…]` + `object-[X%_Y%]
-  md:object-center` pair over exporting a second cropped asset — it's
-  aspect-ratio-driven, not pixel-based, so it holds identically across
-  every width in a breakpoint range (no need to special-case e.g. 375px
-  vs 428px). To find the right `object-position`% for a "keep this
-  subject fully in frame" crop: measure the subject's pixel bounding box
-  in the source image (a PIL script with a debug pixel-coordinate grid
-  overlay works well), then for `object-fit: cover` cropping only on one
-  axis (true whenever the target aspect ratio is narrower than the
-  source's — the untouched axis shows the image at full size), the
-  visible window on the cropped axis has size `targetAspectRatio ×
-  fullOtherAxis`, and the crop's start offset is
-  `(sourceSize − visibleWindow) × (position% / 100)` — solve for
-  `position%` so the window contains the subject's bounding box with
-  margin to spare, don't just eyeball it.
+  wide banner photo that needs a tighter mobile crop): prefer a responsive
+  Tailwind `aspect-[…] md:aspect-[…]` + `object-[X%_Y%] md:object-center`
+  pair over exporting a second cropped asset. To find the right
+  `object-position`% for a "keep this subject fully in frame" crop: measure
+  the subject's pixel bounding box in the source image, then for
+  `object-fit: cover` cropping on one axis, the crop's start offset is
+  `(sourceSize − visibleWindow) × (position% / 100)` — solve for `position%`
+  so the window contains the subject with margin to spare, don't eyeball it.
+- **A row of images that must share one height without distorting any of
+  them** (different native aspect ratios, e.g. Echo Archive's Recognition
+  photos): use a fixed-height grid of `relative` cells with `next/image
+  fill` + `object-cover object-center` per cell — never force an aspect
+  ratio by squeezing (`object-fill`)/stretching. `object-center` crops the
+  widest outlier evenly from both sides.
+- **Measuring a pixel offset directly from a reference image** (e.g. a
+  staggered/masonry column offset): a PIL pixel-scan for a border-color
+  transition along a vertical line gives an exact value to scale into the
+  built page's container width, rather than eyeballing a Tailwind spacing
+  class.
 
 ### Verifying copy against a reference screenshot
 
 - For "match this reference screenshot exactly" copy passes, a single
-  downscaled overview image is **not sufficient** to catch every change —
-  a first pass on the Bunch case study using ~8 downscaled overview strips
-  missed roughly ten real wording/structure changes that only surfaced
-  once the same image was re-cropped and read in ~1500px-tall slices at
-  full resolution. For any "text-only, don't skim" copy-matching task,
-  crop the reference into full-resolution vertical slices (PIL's
+  downscaled overview image is **not sufficient** to catch every change.
+  Crop the reference into full-resolution vertical slices (PIL's
   `Image.crop`, saved and read one at a time) rather than relying on a
   scaled-down overview, even for sections that "look the same" at a glance.
+  Validated twice now — first on Bunch/Woolworths (a first low-res pass
+  missed ~10 real changes), then again on Echo Archive's full rewrite.
 - These passes commonly include whole new/removed paragraphs, dropped
   bullet lists, merged/split paragraphs and renamed headings — not just
   word-level tweaks within an existing sentence. Check structure, not only
   wording, section by section.
 - If the reference implies a genuinely new UI element (e.g. a pill badge
-  next to an eyebrow that the component doesn't currently support) rather
-  than a wording change, that's a **structural** change, not text — flag
-  it instead of silently adding it, since "text-only" instructions
-  explicitly rule out component changes.
+  next to an eyebrow, or an award callout) rather than a wording change,
+  that's a **structural** change — it may need a small, additive,
+  optional-prop component extension (see `CaseStudyHero.badge` and
+  `PhaseSectionHeader.titleClassName` above for the low-risk pattern: new
+  prop, defaults to prior behavior, zero impact on other pages).
+- If the reference copy itself contains an internal inconsistency (e.g.
+  text saying "five themes" above a 4-card grid), preserve it verbatim
+  rather than silently correcting it, and flag it in the next-steps/polish
+  list instead.
 
 ## Commands
 
@@ -370,7 +396,8 @@ npm install      # install deps
 npm run dev       # start dev server at http://localhost:3000
 npm run build     # production build
 npm run start     # run production build
-npm run lint       # next lint (eslint-config-next / core-web-vitals)
+npm run lint       # next lint (eslint-config-next / core-web-vitals) — see Known issues, currently broken in this environment
+npx tsc --noEmit   # type-check only; use this to verify changes while `lint` is broken
 ```
 
 No test suite, no env vars/secrets — fully static content, no backend/API calls.
