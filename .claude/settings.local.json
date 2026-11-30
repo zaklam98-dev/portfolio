@@ -66,7 +66,18 @@
       "Bash(grep *)",
       "Bash(curl -s http://localhost:3000/contact)",
       "Bash(npm install *)",
-      "Bash(curl *)"
+      "Bash(curl *)",
+      "Bash(brew list *)",
+      "Bash(claude --version)",
+      "Bash(brew search *)",
+      "Bash(brew upgrade *)",
+      "Bash(cd *)",
+      "Bash(xargs -I{} echo {})",
+      "Bash(cp \"Hero.png\" \"/Users/annylam/Desktop/an-ny-portfolio-home/public/images/work/echo-archive/hero.png\")",
+      "Bash(cp \"mockup.png\" \"/Users/annylam/Desktop/an-ny-portfolio-home/public/images/work/echo-archive/intro-mockup.png\")",
+      "Bash(cp \"worry stone.png\" \"/Users/annylam/Desktop/an-ny-portfolio-home/public/images/work/echo-archive/companion-stone.png\")",
+      "Bash(cp \"01.png\" \"/Users/annylam/Desktop/an-ny-portfolio-home/public/images/work/echo-archive/step-1-capture.png\")",
+      "Bash(cp \"02.png\" \"/Users/annylam/Desktop/an-ny-portfolio-home/public/images/work/echo-archive/step-2-preserve-context.png\")"
     ]
   }
 }

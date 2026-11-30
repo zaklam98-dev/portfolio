@@ -4,17 +4,24 @@ type PhaseSectionHeaderProps = {
   eyebrow: string;
   title: string;
   subtitle?: string;
+  /** Override the title's text-size classes — defaults to `text-4xl md:text-5xl`. */
+  titleClassName?: string;
 };
 
 export default function PhaseSectionHeader({
   eyebrow,
   title,
   subtitle,
+  titleClassName,
 }: PhaseSectionHeaderProps) {
   return (
     <div>
       <Eyebrow variant="teal">{eyebrow}</Eyebrow>
-      <h2 className="mt-4 font-heading text-4xl font-extrabold text-ink md:text-5xl">
+      <h2
+        className={`mt-4 font-heading font-extrabold text-ink ${
+          titleClassName ?? "text-4xl md:text-5xl"
+        }`}
+      >
         {title}
       </h2>
       {subtitle && (

@@ -89,6 +89,41 @@ not an unfinished build).
   "Outside of product design" illustration (both `public/images/
   illustrations/`, see Conventions re: naming), plus Woolworths' and
   Bunch's home-card/case-study-hero images.
+- **Home hero copy tweak**: the subhead now reads "...intuitive and
+  interactions feel memorable." (was "...meaningful moments feel
+  memorable.").
+- **Home hero line-wrap fix** (`components/home/Hero.tsx`): at large
+  desktop widths the hero's text+illustration row was artificially capped
+  at `max-w-5xl` (1024px) even though the page section (`container-content`,
+  `max-w-content` = 1200px) had room for it to be 1120px — that extra
+  squeeze pushed the subhead to 3 lines and the credentials line to 2.
+  Added `lg:max-w-none` to the row so it can use the section's full
+  available width from `lg` up; below `lg` the row was already narrower
+  than the old cap (viewport-limited, not cap-limited), so this is a
+  no-op at tablet/mobile widths — verified at 390/768/1024/1512/1920px.
+  No illustration resize was needed; the text column's existing
+  `max-w-xl` was already wide enough once it could actually reach it.
+- **Home featured card (Bunch) mobile image crop fix** — the featured
+  card's wide desktop banner photo (2304×1000, laptop+phone on a kitchen
+  counter) read as too zoomed-out once the layout stacked to one column
+  on mobile, next to the other cards' tighter ~4:3 app-screenshot crops.
+  `lib/projects.ts`'s Bunch entry now sets `featuredImageAspectClass` and
+  a new `featuredImageObjectPositionClass` to responsive values
+  (`aspect-[4/3] md:aspect-[2304/1000]` /
+  `object-[42%_50%] md:object-center`) — mobile gets a tighter crop
+  re-centered on the laptop (full laptop, top of screen to base, always
+  in frame; phone + counter background crop out first), desktop is
+  unchanged. See Conventions → Content/assets for the general technique.
+- **Fixed a Tailwind content-glob gap**: `tailwind.config.ts`'s `content`
+  array only listed `app/**` and `components/**`, so `lib/projects.ts`'s
+  `featuredImageAspectClass` literal strings (e.g. `aspect-[2304/1000]`)
+  were **never actually being scanned/generated** in a from-scratch
+  build — confirmed by inspecting the compiled dev CSS, which only had
+  `aspect-[4/3]` (ProjectCard's hardcoded default). It appeared to work
+  in a running dev session only because of stale/cached CSS from an
+  earlier build. Added `./lib/**/*.{ts,tsx}` to `content` to fix this
+  for real, for every current and future `featuredImageAspectClass`/
+  `featuredImageObjectPositionClass` value.
 
 ## ⏭️ Next steps / optional polish
 
@@ -133,12 +168,16 @@ Nothing is blocking. If picking up loose ends:
   `selectedWork` is a pure data change — Home's featured card and every case
   study's "Next Projects" module both derive from this array's order, not
   from any hardcoded name/slug. Optional `featuredImage`/
-  `featuredImageWidth`/`featuredImageHeight`/`featuredImageAspectClass`
-  fields let a project carry a wider banner crop for Home's single featured
-  card (always whichever project is first in the array) — set them on any
-  project that might ever end up first. `featuredImageAspectClass` must be
-  a **literal string** (e.g. `"aspect-[2304/1000]"`), never built at
-  runtime with a template literal, or Tailwind's JIT scanner won't see it.
+  `featuredImageWidth`/`featuredImageHeight`/`featuredImageAspectClass`/
+  `featuredImageObjectPositionClass` fields let a project carry a wider
+  banner crop for Home's single featured card (always whichever project is
+  first in the array) — set them on any project that might ever end up
+  first. Both class fields must be **literal strings** (e.g.
+  `"aspect-[2304/1000]"`, or a responsive pair like
+  `"aspect-[4/3] md:aspect-[2304/1000]"`), never built at runtime with a
+  template literal, or Tailwind's JIT scanner won't see them — this
+  requires `lib/**` to be in `tailwind.config.ts`'s `content` array (it
+  wasn't, for a while; see Completed above).
 - **`lib/constants.ts`** — `LINKEDIN_URL` and `EMAIL`, imported by
   `SiteHeader`, `SiteFooter`, and `EmailLink` instead of repeating literals.
 - **`components/work/ProjectCard.tsx` + `ProjectGrid.tsx`** — shared
@@ -146,8 +185,9 @@ Nothing is blocking. If picking up loose ends:
   `variant="outline"`. `Project.comingSoon` (set on HobbyLink) renders a
   pill over the card image — use this flag rather than baking a status
   badge into a future image asset. `ProjectCard` also takes optional
-  `imageAspectClass` (default `aspect-[4/3]`) and `wideDescription` (drops
-  the description's `max-w-md` cap) — both currently used only by Home's
+  `imageAspectClass` (default `aspect-[4/3]`), `imageObjectPositionClass`
+  (default `object-center`), and `wideDescription` (drops the
+  description's `max-w-md` cap) — all three currently used only by Home's
   single featured card, the one context wider than a normal grid card.
 - **`components/work/CaseStudyHero.tsx`** — `subtitle`/`intro`/`disclaimer`/
   `navItems` are all optional and simply don't render when omitted. Check a
@@ -284,6 +324,23 @@ Nothing is blocking. If picking up loose ends:
   art, used by `CreativitySection`'s "Outside of product design"). Don't
   assume the `creativity-` filename means it's still used where the name
   implies.
+- **Responsive `object-cover` crops for a single source image** (e.g. a
+  wide banner photo that needs a tighter mobile crop): prefer a
+  responsive Tailwind `aspect-[…] md:aspect-[…]` + `object-[X%_Y%]
+  md:object-center` pair over exporting a second cropped asset — it's
+  aspect-ratio-driven, not pixel-based, so it holds identically across
+  every width in a breakpoint range (no need to special-case e.g. 375px
+  vs 428px). To find the right `object-position`% for a "keep this
+  subject fully in frame" crop: measure the subject's pixel bounding box
+  in the source image (a PIL script with a debug pixel-coordinate grid
+  overlay works well), then for `object-fit: cover` cropping only on one
+  axis (true whenever the target aspect ratio is narrower than the
+  source's — the untouched axis shows the image at full size), the
+  visible window on the cropped axis has size `targetAspectRatio ×
+  fullOtherAxis`, and the crop's start offset is
+  `(sourceSize − visibleWindow) × (position% / 100)` — solve for
+  `position%` so the window contains the subject's bounding box with
+  margin to spare, don't just eyeball it.
 
 ### Verifying copy against a reference screenshot
 

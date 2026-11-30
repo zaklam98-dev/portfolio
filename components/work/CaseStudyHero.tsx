@@ -34,6 +34,9 @@ type CaseStudyHeroProps = {
   navItems?: NavItem[];
   /** Omit for case studies with no confidentiality/anonymisation note. */
   disclaimer?: string;
+  /** Omit for case studies with no award/recognition to call out — renders
+   * as a pill above the meta table (e.g. a competition win). */
+  badge?: string;
 };
 
 export default function CaseStudyHero({
@@ -47,6 +50,7 @@ export default function CaseStudyHero({
   intro,
   navItems,
   disclaimer,
+  badge,
 }: CaseStudyHeroProps) {
   return (
     <section className="container-work pb-16 pt-10 md:pb-20 md:pt-14">
@@ -77,6 +81,11 @@ export default function CaseStudyHero({
 
         <Reveal variant="paragraph" delay={120}>
           <div>
+            {badge && (
+              <div className="mb-6 rounded-xl2 bg-black/[0.04] px-6 py-4 font-semibold text-ink">
+                {badge}
+              </div>
+            )}
             <MetaTable rows={meta} />
             {intro && (
               <p className="mt-6 text-lg leading-relaxed text-body">{intro}</p>
