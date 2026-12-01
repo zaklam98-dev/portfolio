@@ -54,22 +54,22 @@ const processStages = [
   {
     title: "Discover",
     description:
-      "We examined the emotional transition to motherhood through academic literature and existing pregnancy-related products, identifying gaps in how current technologies support emotional experiences.",
+      "We explored the emotional transition to motherhood through academic literature and existing pregnancy-related products, identifying gaps in how current technologies support emotional experiences.",
   },
   {
     title: "Define",
     description:
-      "We reframed pregnancy beyond physical development and milestones, focusing on the emotional experience of becoming a mother and the importance of personal meaning-making.",
+      "We continuously revisited our research insights to challenge our initial assumptions and refine the problem. This helped us shift the focus beyond physical milestones towards emotional reflection and meaning-making.",
   },
   {
     title: "Develop",
     description:
-      "We explored how a mobile application and a tactile companion could work together. Through concept development and interaction exploration, we brought voice, music and touch into one connected experience.",
+      "We explored different concepts and interactions, investigating how voice, music and touch could come together through a mobile application and tactile companion. Ideas were revisited and refined as we developed the experience.",
   },
   {
     title: "Deliver",
     description:
-      "We refined the concept through an interactive app prototype and a physical Companion Stone mockup. We also considered the relationship between technology, personal agency, liminality and ethical responsibility.",
+      "We brought the concept to life through an interactive app prototype and a physical Companion Stone mockup. Testing ideas, refining interactions and reconsidering design decisions helped us shape a more cohesive experience.",
   },
 ];
 
@@ -308,14 +308,17 @@ export default function EchoArchivePage() {
         <Reveal variant="heading">
           <PhaseSectionHeader
             eyebrow="03 - Design Process"
-            title="From understanding the liminal experience to exploring a tangible response."
+            title="An iterative journey from research to experience"
             titleClassName="text-[1.8rem] md:text-[2.4rem]"
           />
         </Reveal>
         <Reveal variant="paragraph" delay={100} className="mt-6">
           <p className="text-lg leading-relaxed text-body">
-            We followed four stages to translate our research into a design
-            concept.
+            Our design process was NOT linear. We moved between
+            understanding the problem, exploring ideas and refining the
+            experience, revisiting earlier decisions as new perspectives
+            emerged. Each stage informed the next, while continuous
+            iteration helped us shape the concept.
           </p>
         </Reveal>
 
