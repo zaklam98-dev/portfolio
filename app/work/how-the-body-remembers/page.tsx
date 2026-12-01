@@ -294,18 +294,6 @@ export default function HowTheBodyRemembersPage() {
           </div>
         </Reveal>
 
-        <Reveal variant="image" className="mt-10">
-          <div className="overflow-hidden rounded-xl">
-            <Image
-              src="/images/work/how-the-body-remembers/phase-1-poster.png"
-              width={1122}
-              height={312}
-              alt="'Embodied Memory in Everyday Tasks: The Art of Making Coffee' poster: exploring how repeated movements, sensory cues and context shape embodied memory and lead to automatic performance"
-              className="w-full object-cover"
-            />
-          </div>
-        </Reveal>
-
         <div className="mt-16 grid grid-cols-1 gap-8 md:mt-20 md:grid-cols-2">
           <div>
             <p className="flex items-center gap-2 font-bold text-ink">
