@@ -22,7 +22,6 @@ const navItems = [
 
 const metaRows = [
   { label: "Project", value: ["Digital Experience Design Studio • UTS"] },
-  { label: "Duration", value: ["8 Weeks"] },
   { label: "Team", value: ["5 Designers"] },
   { label: "Deliverables", value: ["Research", "Interaction Design", "Concept Development"] },
 ];
